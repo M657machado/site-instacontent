@@ -10,53 +10,63 @@
 <style>
   :root { 
     --ink: #0f1e1a; --ink-soft: #2a3d38; --emerald: #1e6b52; --champagne: #c9a961; 
-    --cream: #faf7f0; --white: #ffffff; --line: #e6e0d1; 
+    --cream: #f4f7f6; --white: #ffffff; --line: #e6e0d1; 
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--ink); display: flex; min-height: 100vh; }
   
-  /* MENU LATERAL */
-  .sidebar { width: 260px; background: var(--ink); color: var(--white); padding: 30px 20px; display: flex; flex-direction: column; position: fixed; height: 100vh; }
-  .logo { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 700; color: var(--champagne); margin-bottom: 40px; }
-  .menu-item { padding: 14px 16px; border-radius: 10px; color: rgba(255,255,255,0.7); text-decoration: none; display: flex; align-items: center; gap: 10px; font-weight: 600; margin-bottom: 8px; transition: all 0.2s; cursor: pointer; }
-  .menu-item:hover, .menu-item.active { background: rgba(255,255,255,0.1); color: var(--white); }
-  .menu-item.active { border-left: 3px solid var(--champagne); }
+  /* MENU LATERAL COM EFEITO VIDRO */
+  .sidebar { width: 260px; background: rgba(15, 30, 26, 0.95); backdrop-filter: blur(20px); color: var(--white); padding: 30px 20px; display: flex; flex-direction: column; position: fixed; height: 100vh; border-right: 1px solid rgba(255,255,255,0.1); }
+  .logo { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 700; color: var(--champagne); margin-bottom: 40px; display: flex; align-items: center; gap: 8px; }
+  .logo::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--champagne); box-shadow: 0 0 10px var(--champagne); }
+  .menu-item { padding: 14px 16px; border-radius: 12px; color: rgba(255,255,255,0.6); text-decoration: none; display: flex; align-items: center; gap: 10px; font-weight: 600; margin-bottom: 8px; transition: all 0.3s ease; cursor: pointer; }
+  .menu-item:hover, .menu-item.active { background: rgba(255,255,255,0.1); color: var(--white); transform: translateX(4px); }
+  .menu-item.active { border-left: 3px solid var(--champagne); background: linear-gradient(90deg, rgba(201,169,97,0.15) 0%, transparent 100%); }
   .menu-item.logout { margin-top: auto; color: #ff8a8a; }
   
   /* CONTEÚDO PRINCIPAL */
   .main-content { margin-left: 260px; flex: 1; padding: 40px; }
   .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
-  .page-title { font-family: 'Fraunces', serif; font-size: 32px; }
-  .user-info { display: flex; align-items: center; gap: 12px; background: var(--white); padding: 8px 16px; border-radius: 100px; border: 1px solid var(--line); }
+  .page-title { font-family: 'Fraunces', serif; font-size: 32px; letter-spacing: -0.5px; }
+  .user-info { display: flex; align-items: center; gap: 12px; background: var(--white); padding: 8px 16px; border-radius: 100px; border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
   .user-info img { width: 36px; height: 36px; border-radius: 50%; }
-  .user-info .plan-badge { background: var(--emerald); color: white; font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 100px; text-transform: uppercase; }
+  .user-info .plan-badge { background: linear-gradient(135deg, var(--emerald), #0f4a38); color: white; font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 100px; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 2px 10px rgba(30,107,82,0.3); }
   
-  /* CARDS DE ESTATÍSTICAS */
+  /* CARDS DE ESTATÍSTICAS COM ANIMAÇÃO */
   .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 40px; }
-  .stat-card { background: var(--white); padding: 24px; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
-  .stat-title { font-size: 12px; font-weight: 700; color: var(--ink-soft); opacity: 0.6; text-transform: uppercase; margin-bottom: 8px; }
+  .stat-card { background: var(--white); padding: 24px; border-radius: 20px; border: 1px solid rgba(0,0,0,0.04); box-shadow: 0 10px 30px rgba(0,0,0,0.02); transition: transform 0.3s ease, box-shadow 0.3s ease; position: relative; overflow: hidden; }
+  .stat-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.06); }
+  .stat-card::after { content: ''; position: absolute; top: 0; right: 0; width: 60px; height: 60px; background: radial-gradient(circle, rgba(201,169,97,0.1) 0%, transparent 70%); }
+  .stat-title { font-size: 11px; font-weight: 800; color: var(--ink-soft); opacity: 0.5; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
   .stat-value { font-family: 'Fraunces', serif; font-size: 36px; font-weight: 700; color: var(--emerald); }
   
   /* GRID DE ARTES */
-  .section-title { font-size: 20px; font-weight: 700; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
-  .artes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
-  .arte-card { background: var(--white); border-radius: 16px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 4px 15px rgba(0,0,0,0.03); transition: transform 0.2s; }
-  .arte-card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
-  .arte-thumb { width: 100%; aspect-ratio: 1; object-fit: cover; border-bottom: 1px solid var(--line); }
+  .section-title { font-size: 20px; font-weight: 800; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+  .btn-new-art { display: inline-flex; align-items: center; gap: 6px; background: var(--ink); color: var(--champagne); padding: 10px 20px; border-radius: 100px; text-decoration: none; font-size: 13px; font-weight: 700; transition: all 0.2s; }
+  .btn-new-art:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(15,30,26,0.2); }
+  .artes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; }
+  .arte-card { background: var(--white); border-radius: 16px; overflow: hidden; border: 1px solid rgba(0,0,0,0.04); box-shadow: 0 4px 15px rgba(0,0,0,0.03); transition: all 0.3s ease; }
+  .arte-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+  .arte-thumb { width: 100%; aspect-ratio: 1; object-fit: cover; border-bottom: 1px solid rgba(0,0,0,0.04); }
   .arte-info { padding: 16px; }
-  .arte-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .arte-meta { font-size: 12px; color: var(--ink-soft); opacity: 0.7; display: flex; justify-content: space-between; }
+  .arte-title { font-weight: 700; font-size: 14px; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .arte-meta { font-size: 11px; color: var(--ink-soft); opacity: 0.6; display: flex; justify-content: space-between; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+  
+  /* EMPTY STATE (SEM ARTES) */
+  .empty-state { grid-column: 1/-1; text-align: center; padding: 80px 20px; background: var(--white); border-radius: 24px; border: 2px dashed rgba(0,0,0,0.08); }
+  .empty-icon { width: 80px; height: 80px; background: var(--cream); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: var(--champagne); }
+  .empty-state h3 { font-family: 'Fraunces', serif; font-size: 24px; margin-bottom: 10px; }
+  .empty-state p { color: var(--ink-soft); opacity: 0.7; margin-bottom: 24px; }
+  .btn-empty { display: inline-block; background: var(--emerald); color: white; padding: 14px 28px; border-radius: 100px; text-decoration: none; font-weight: 700; transition: all 0.2s; }
+  .btn-empty:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(30,107,82,0.4); }
   
   /* TELA DE LOGIN (BLOQUEIO) */
   .login-screen { position: fixed; inset: 0; background: var(--cream); display: flex; align-items: center; justify-content: center; z-index: 1000; }
-  .login-box { background: var(--white); padding: 40px; border-radius: 24px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.1); max-width: 400px; border: 1px solid var(--line); }
+  .login-box { background: var(--white); padding: 48px; border-radius: 24px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.08); max-width: 400px; border: 1px solid rgba(0,0,0,0.04); }
   .login-box h2 { font-family: 'Fraunces', serif; font-size: 28px; margin-bottom: 10px; }
-  .login-box p { color: var(--ink-soft); font-size: 14px; margin-bottom: 24px; }
-  .btn-google { display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--emerald); color: white; padding: 14px; border-radius: 12px; font-weight: 700; border: none; width: 100%; cursor: pointer; transition: background 0.2s; }
-  .btn-google:hover { background: #0f4a38; }
-  
-  .empty-state { grid-column: 1/-1; text-align: center; padding: 60px; background: var(--white); border-radius: 16px; border: 2px dashed var(--line); }
-  .btn-primary { display: inline-block; background: var(--ink); color: var(--champagne); padding: 12px 24px; border-radius: 10px; text-decoration: none; font-weight: 700; margin-top: 20px; }
+  .login-box p { color: var(--ink-soft); font-size: 14px; margin-bottom: 24px; opacity: 0.8; }
+  .btn-google { display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--ink); color: white; padding: 14px; border-radius: 12px; font-weight: 700; border: none; width: 100%; cursor: pointer; transition: all 0.2s; }
+  .btn-google:hover { background: #1a2f28; transform: scale(1.02); }
 
   @media (max-width: 768px) {
     .sidebar { display: none; }
@@ -68,7 +78,7 @@
 <body>
 
 <!-- TELA DE LOGIN -->
-<div class="login-screen" id="loginScreen">
+<div class="login-screen" id="loginScreen" style="display: none;">
   <div class="login-box">
     <h2>Área de Membros VIP</h2>
     <p>Acesse seu painel para gerenciar suas artes e seu plano.</p>
@@ -80,30 +90,29 @@
 </div>
 
 <!-- APP PRINCIPAL -->
-<div class="sidebar">
+<div class="sidebar" id="sidebar" style="display: none;">
   <div class="logo">InstaContent</div>
   <a href="#" class="menu-item active">📊 Visão Geral</a>
   <a href="#" class="menu-item" onclick="abrirNovoApp()">✨ Criar Nova Arte</a>
   <a href="#" class="menu-item">💳 Meu Plano</a>
-  <a href="#" class="menu-item">⚙️ Configurações</a>
   <a href="#" class="menu-item logout" onclick="fazerLogout()">🚪 Sair</a>
 </div>
 
-<div class="main-content">
+<div class="main-content" id="mainContent" style="display: none;">
   <div class="header">
     <h1 class="page-title">Minhas Artes</h1>
     <div class="user-info">
       <img id="userAvatar" src="" alt="Avatar">
       <div>
-        <div style="font-size:14px; font-weight:700;" id="userName">Carregando...</div>
-        <span class="plan-badge" id="userPlan">FREE</span>
+        <div style="font-size:13px; font-weight:700;" id="userName">Carregando...</div>
+        <span class="plan-badge" id="userPlan">PRO</span>
       </div>
     </div>
   </div>
 
   <div class="stats-grid">
     <div class="stat-card">
-      <div class="stat-title">Total de Artes Criadas</div>
+      <div class="stat-title">Total de Artes</div>
       <div class="stat-value" id="statTotalArtes">0</div>
     </div>
     <div class="stat-card">
@@ -111,14 +120,14 @@
       <div class="stat-value" id="statNicho" style="font-size: 24px;">-</div>
     </div>
     <div class="stat-card">
-      <div class="stat-title">Status do Plano</div>
-      <div class="stat-value" id="statPlano" style="font-size: 24px;">Free</div>
+      <div class="stat-title">Status</div>
+      <div class="stat-value" id="statPlano" style="font-size: 24px; color: var(--champagne);">PRO</div>
     </div>
   </div>
 
   <div class="section-title">
     <span>Histórico Recente</span>
-    <a href="#" onclick="abrirNovoApp()" style="font-size: 14px; color: var(--emerald); text-decoration: none; font-weight: 600;">+ Criar Nova</a>
+    <a href="#" onclick="abrirNovoApp()" class="btn-new-art">+ Criar Nova</a>
   </div>
 
   <div class="artes-grid" id="artesGrid">
@@ -135,7 +144,6 @@
 
   let currentUser = null;
 
-  // AUTENTICAÇÃO
   async function loginComGoogle() {
     await supabaseClient.auth.signInWithOAuth({
       provider: 'google',
@@ -153,7 +161,6 @@
     return user;
   }
 
-  // INICIALIZAÇÃO
   async function init() {
     currentUser = await usuarioAtual();
     
@@ -163,8 +170,9 @@
     }
 
     document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('sidebar').style.display = 'flex';
+    document.getElementById('mainContent').style.display = 'block';
     
-    // Preenche dados do usuário
     document.getElementById('userAvatar').src = currentUser.user_metadata?.avatar_url || 'https://ui-avatars.com/api/?name=' + currentUser.email;
     document.getElementById('userName').textContent = currentUser.user_metadata?.full_name || currentUser.email;
 
@@ -181,16 +189,13 @@
   }
 
   function renderDashboard(artes) {
-    // Estatísticas
     document.getElementById('statTotalArtes').textContent = artes.length;
     
     if (artes.length > 0) {
-      // Conta o nicho favorito
       const nichos = artes.map(a => a.nicho);
       const favorito = nichos.sort((a,b) => nichos.filter(v => v===a).length - nichos.filter(v => v===b).length).pop();
       document.getElementById('statNicho').textContent = favorito.charAt(0).toUpperCase() + favorito.slice(1);
       
-      // Renderiza as artes
       document.getElementById('artesGrid').innerHTML = artes.map(arte => `
         <div class="arte-card">
           <img src="${arte.imagem_url}" class="arte-thumb" alt="${arte.titulo}" loading="lazy">
@@ -204,19 +209,22 @@
         </div>
       `).join('');
     } else {
+      // EMPTY STATE PREMIUM
       document.getElementById('artesGrid').innerHTML = `
         <div class="empty-state">
-          <h3>Nenhuma arte ainda</h3>
-          <p style="color:#666; margin-top:8px;">Suas artes aparecerão aqui. Comece a criar agora!</p>
-          <a href="#" class="btn-primary" onclick="abrirNovoApp()">Criar Primeira Arte</a>
+          <div class="empty-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+          </div>
+          <h3>Seu feed está esperando por você</h3>
+          <p>Você ainda não criou nenhuma arte. Que tal gerar a primeira agora e lotar sua agenda?</p>
+          <a href="#" class="btn-empty" onclick="abrirNovoApp()">✨ Criar Primeira Arte</a>
         </div>
       `;
     }
   }
 
   function abrirNovoApp() {
-    // Redireciona para o app do nicho favorito (ou beleza por padrão)
-    window.location.href = 'app-beleza.html';
+    window.location.href = 'app-beleza.html'; // Pode ser dinâmico depois
   }
 
   init();
