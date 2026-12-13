@@ -3,192 +3,308 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>InstaContent Beleza — Sua agenda cheia começa no feed</title>
+<title>InstaContent Pro - Gerador de Artes Premium</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root { 
-    --ink: #2a1a1a; --rose: #d4a5a5; --rose-deep: #b87c7c; --champagne: #c9a961; 
-    --cream: #fdfaf8; --white: #ffffff; --line: #f0e6e6; --emerald: #1e6b52;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--ink); }
-  
-  /* NAV */
-  .nav { padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; position: absolute; top: 0; width: 100%; z-index: 10; }
-  .nav-logo { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; color: var(--white); text-shadow: 0 2px 10px rgba(0,0,0,0.2); }
-  .nav-cta { padding: 10px 24px; background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.4); color: var(--white); border-radius: 100px; font-weight: 700; cursor: pointer; transition: all 0.3s; }
-  .nav-cta:hover { background: var(--white); color: var(--ink); }
-  
-  /* HERO */
-  .hero { background: linear-gradient(135deg, #f7e4e4, #e5c7c7); padding: 160px 40px 100px; text-align: center; position: relative; overflow: hidden; }
-  .hero::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 60%); animation: rotate 20s linear infinite; pointer-events: none; }
-  @keyframes rotate { 100% { transform: rotate(360deg); } }
-  .hero h1 { font-family: 'Fraunces', serif; font-size: 64px; margin-bottom: 24px; line-height: 1.1; color: #4a2c2a; letter-spacing: -1.5px; position: relative; z-index: 1; }
-  .hero p { font-size: 20px; opacity: 0.85; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; color: #5a3d3d; position: relative; z-index: 1; }
-  .hero-cta { padding: 20px 48px; background: var(--champagne); color: var(--white); border: none; border-radius: 100px; font-size: 18px; font-weight: 800; cursor: pointer; box-shadow: 0 10px 30px rgba(201,169,97,0.4); transition: all 0.3s; position: relative; z-index: 1; }
-  .hero-cta:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(201,169,97,0.6); }
-  
-  /* PROVA SOCIAL */
-  .social-proof { padding: 60px 20px; background: var(--white); text-align: center; border-bottom: 1px solid var(--line); }
-  .social-proof p { font-size: 14px; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 30px; }
-  .logos { display: flex; justify-content: center; gap: 40px; opacity: 0.5; flex-wrap: wrap; }
-  .logos span { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 700; color: var(--ink); }
-  
-  /* DEPOIMENTOS */
-  .testimonials { padding: 100px 20px; max-width: 1200px; margin: 0 auto; text-align: center; }
-  .testimonials h2 { font-family: 'Fraunces', serif; font-size: 40px; margin-bottom: 50px; color: #4a2c2a; }
-  .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
-  .testimonial-card { background: var(--white); padding: 40px 30px; border-radius: 24px; border: 1px solid var(--line); text-align: left; box-shadow: 0 10px 30px rgba(0,0,0,0.03); transition: transform 0.3s; }
-  .testimonial-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
-  .stars { color: var(--champagne); font-size: 20px; margin-bottom: 20px; letter-spacing: 2px; }
-  .testimonial-text { font-size: 16px; line-height: 1.6; color: #555; margin-bottom: 24px; font-style: italic; }
-  .author { display: flex; align-items: center; gap: 12px; }
-  .author-avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--rose); color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; }
-  .author-info .name { font-weight: 700; font-size: 14px; }
-  .author-info .role { font-size: 12px; color: #888; }
-  
-  /* PREÇOS */
-  .pricing { padding: 100px 20px; max-width: 900px; margin: 0 auto; text-align: center; }
-  .pricing-tag { display: inline-block; background: linear-gradient(135deg, var(--rose), var(--rose-deep)); color: white; padding: 6px 16px; border-radius: 100px; font-size: 12px; font-weight: 800; letter-spacing: 1px; margin-bottom: 16px; text-transform: uppercase; }
-  .pricing h2 { font-family: 'Fraunces', serif; font-size: 40px; margin-bottom: 40px; color: #4a2c2a; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
-  .card { background: var(--white); padding: 48px 36px; border-radius: 24px; border: 1px solid var(--line); text-align: left; box-shadow: 0 10px 30px rgba(0,0,0,0.03); transition: all 0.3s; }
-  .card.featured { border: 2px solid var(--champagne); background: linear-gradient(180deg, #fff 0%, #fdf8ed 100%); position: relative; transform: scale(1.03); box-shadow: 0 20px 40px rgba(201,169,97,0.15); }
-  .card.featured::before { content: 'MAIS ESCOLHIDO'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--champagne); color: white; font-size: 10px; font-weight: 800; padding: 6px 16px; border-radius: 100px; letter-spacing: 1px; }
-  .card h3 { font-family: 'Fraunces', serif; font-size: 24px; margin-bottom: 10px; }
-  .price { font-size: 56px; font-weight: 800; margin-bottom: 20px; color: #4a2c2a; line-height: 1; }
-  .price span { font-size: 16px; font-weight: 500; color: #8a6d2a; }
-  .btn-buy { width: 100%; padding: 18px; border-radius: 12px; border: none; font-size: 16px; font-weight: 800; cursor: pointer; margin-top: 24px; transition: all 0.2s; text-decoration: none; display: block; text-align: center; }
-  .btn-buy.primary { background: var(--champagne); color: var(--white); box-shadow: 0 4px 15px rgba(201,169,97,0.4); }
-  .btn-buy.primary:hover { background: #b8954c; transform: translateY(-2px); box-shadow: 0 10px 25px rgba(201,169,97,0.5); }
-  .btn-buy.outline { background: transparent; border: 2px solid var(--rose); color: var(--rose-deep); }
-  .btn-buy.outline:hover { background: #fdf5f5; }
-  
-  /* GARANTIA & FAQ */
-  .guarantee { padding: 60px 20px; background: var(--white); text-align: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .guarantee-icon { font-size: 48px; margin-bottom: 16px; }
-  .guarantee h3 { font-family: 'Fraunces', serif; font-size: 28px; margin-bottom: 10px; }
-  .guarantee p { color: #666; max-width: 600px; margin: 0 auto; }
-  
-  .faq { padding: 100px 20px; max-width: 800px; margin: 0 auto; }
-  .faq h2 { font-family: 'Fraunces', serif; font-size: 36px; text-align: center; margin-bottom: 40px; }
-  .faq-item { background: var(--white); border: 1px solid var(--line); border-radius: 16px; margin-bottom: 16px; overflow: hidden; }
-  .faq-question { padding: 24px; font-weight: 700; font-size: 16px; display: flex; justify-content: space-between; cursor: pointer; }
-  .faq-answer { padding: 0 24px 24px; color: #666; display: none; font-size: 15px; line-height: 1.6; }
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-client.js"></script>
 
-  @media (max-width: 900px) {
-    .hero h1 { font-size: 42px; }
-    .grid, .testimonial-grid { grid-template-columns: 1fr; }
-    .card.featured { transform: none; }
+<style>
+  :root { --ink: #0f1e1a; --emerald: #1e6b52; --emerald-deep: #0f4a38; --champagne: #c9a961; --cream: #faf7f0; --white: #ffffff; --line: #e6e0d1; }
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+  body { background: var(--cream); color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; }
+  
+  /* HEADER */
+  .header { background: rgba(250,247,240,0.9); backdrop-filter: blur(20px); padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 100; }
+  .logo-mark { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--emerald), var(--emerald-deep)); display: flex; align-items: center; justify-content: center; color: var(--champagne); font-family: 'Fraunces', serif; font-size: 20px; font-weight: 800; }
+  .logo { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 700; }
+  .logo span { font-size: 10px; text-transform: uppercase; opacity: 0.6; display: block; letter-spacing: 1px; }
+  .nav-links a { text-decoration: none; color: var(--emerald); font-weight: 600; font-size: 14px; margin-left: 20px; }
+  
+  /* LAYOUT */
+  .container { max-width: 1400px; margin: 0 auto; padding: 30px 20px; display: grid; grid-template-columns: 400px 1fr; gap: 30px; flex: 1; }
+  .panel { background: var(--white); border-radius: 20px; padding: 30px; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,0.03); display: flex; flex-direction: column; }
+  
+  /* CONTROLES */
+  .section-label { font-size: 11px; font-weight: 800; color: var(--ink-soft); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; opacity: 0.6; }
+  .format-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px; }
+  .format-btn { padding: 12px; border: 1.5px solid var(--line); background: var(--cream); border-radius: 10px; cursor: pointer; font-size: 12px; font-weight: 700; text-align: center; color: var(--ink-soft); transition: all 0.2s; }
+  .format-btn.active { background: var(--ink); color: var(--champagne); border-color: var(--ink); }
+  
+  .template-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
+  .template-btn { aspect-ratio: 1; border: 2px solid var(--line); border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+  .template-btn.active { border-color: var(--champagne); border-width: 3px; transform: scale(1.05); }
+  
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--ink-soft); margin-bottom: 6px; }
+  .form-group input, .form-group textarea { width: 100%; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 10px; font-size: 14px; background: var(--cream); transition: border 0.2s; }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--emerald); outline: none; background: var(--white); }
+  
+  /* UPLOAD DE LOGO */
+  .upload-zone { border: 2px dashed var(--line); border-radius: 10px; padding: 20px; text-align: center; cursor: pointer; transition: all 0.2s; background: var(--cream); position: relative; }
+  .upload-zone:hover { border-color: var(--emerald); background: #f0f7f4; }
+  .upload-zone input { display: none; }
+  .upload-text { font-size: 13px; color: var(--ink-soft); font-weight: 600; }
+  .upload-preview { max-height: 50px; max-width: 100%; display: none; margin: 0 auto; }
+  
+  .btn { width: 100%; padding: 16px; border-radius: 12px; border: none; font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s; }
+  .btn-primary { background: var(--ink); color: var(--champagne); box-shadow: 0 8px 20px rgba(15,30,26,0.2); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(15,30,26,0.3); }
+  .btn-success { background: var(--champagne); color: var(--ink); }
+  .btn-success:hover { background: #b8954c; transform: translateY(-2px); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  
+  /* CANVAS PREVIEW */
+  .preview-area { display: flex; align-items: center; justify-content: center; background: #e8e8e8; border-radius: 20px; padding: 30px; position: relative; overflow: hidden; }
+  .canvas-wrapper { box-shadow: 0 20px 50px rgba(0,0,0,0.15); border-radius: 12px; overflow: hidden; max-width: 100%; background: var(--white); }
+  #canvas { display: block; max-width: 100%; height: auto; }
+
+  @media (max-width: 968px) {
+    .container { grid-template-columns: 1fr; }
+    .preview-area { padding: 10px; }
   }
 </style>
 </head>
 <body>
 
-<nav class="nav">
-  <div class="nav-logo">InstaContent Beleza</div>
-  <button class="nav-cta" onclick="document.getElementById('precos').scrollIntoView({behavior:'smooth'})">Ver Planos</button>
-</nav>
-
-<header class="hero">
-  <h1>Sua agenda cheia<br>começa no feed.</h1>
-  <p>Artes prontas com a sua cara, seus procedimentos e seus preços. Sem designer, sem post amador, com a elegância que o seu salão merece.</p>
-  <button class="hero-cta" onclick="document.getElementById('precos').scrollIntoView({behavior:'smooth'})">Quero lotar minha agenda →</button>
+<header class="header">
+  <div class="logo-wrap" style="display:flex; align-items:center; gap:12px;">
+    <div class="logo-mark">I</div>
+    <div class="logo">InstaContent Pro<span>Gerador de Artes</span></div>
+  </div>
+  <div class="nav-links">
+    <a href="dashboard.html">📊 Meu Dashboard</a>
+  </div>
 </header>
 
-<section class="social-proof">
-  <p>Usado por mais de 500 profissionais da beleza</p>
-  <div class="logos">
-    <span>Studio Bella</span>
-    <span>Espaço Aurora</span>
-    <span>Salão Lumière</span>
+<div class="container">
+  <!-- PAINEL DE CONTROLE -->
+  <div class="panel">
+    <div class="section-label">Formato</div>
+    <div class="format-grid" id="formatGrid">
+      <button class="format-btn active" data-format="post">📷 Feed (1:1)</button>
+      <button class="format-btn" data-format="story">📱 Story (9:16)</button>
+    </div>
+    
+    <div class="section-label">Estilo Visual</div>
+    <div class="template-grid" id="templateGrid"></div>
+    
+    <div class="section-label" style="margin-top: 10px;">Conteúdo</div>
+    <div class="form-group">
+      <label>Texto Principal (Gancho)</label>
+      <input type="text" id="mainText" value="Agenda de Sábado Aberta" oninput="generate()">
+    </div>
+    <div class="form-group">
+      <label>Subtítulo / Oferta</label>
+      <textarea id="subText" oninput="generate()">Garanta seu horário pelo WhatsApp antes que esgote. Vagas limitadas!</textarea>
+    </div>
+    <div class="form-group">
+      <label>Sua Marca (@)</label>
+      <input type="text" id="brandText" value="@seu.salao" oninput="generate()">
+    </div>
+    
+    <div class="form-group">
+      <label>Logo da sua Marca (Opcional)</label>
+      <div class="upload-zone" onclick="document.getElementById('logoInput').click()">
+        <input type="file" id="logoInput" accept="image/png,image/jpeg" onchange="handleLogoUpload(event)">
+        <div class="upload-text" id="uploadText">📤 Clique para enviar sua logo</div>
+        <img id="logoPreview" class="upload-preview" alt="Preview da Logo">
+      </div>
+    </div>
+    
+    <button class="btn btn-primary" onclick="generate()">✨ Atualizar Arte</button>
+    <button class="btn btn-success" onclick="downloadPNG()" id="downloadBtn">⬇️ Baixar Imagem</button>
   </div>
-</section>
-
-<section class="testimonials">
-  <h2>Elas já transformaram o feed.</h2>
-  <div class="testimonial-grid">
-    <div class="testimonial-card">
-      <div class="stars">★★★★★</div>
-      <p class="testimonial-text">"Eu perdia horas no Canva e o resultado era amador. Agora gero 5 artes em 5 minutos e a agenda de sábado fecha na quinta-feira!"</p>
-      <div class="author">
-        <div class="author-avatar">C</div>
-        <div class="author-info">
-          <div class="name">Camila R.</div>
-          <div class="role">Studio Bella</div>
-        </div>
-      </div>
-    </div>
-    <div class="testimonial-card">
-      <div class="stars">★★★★★</div>
-      <p class="testimonial-text">"O post de 'Antes e Depois' gerou 47 directs em um único dia. Nunca tive tanto agendamento de sobrancelha em uma semana."</p>
-      <div class="author">
-        <div class="author-avatar">J</div>
-        <div class="author-info">
-          <div class="name">Juliana M.</div>
-          <div class="role">Espaço Aurora</div>
-        </div>
-      </div>
-    </div>
-    <div class="testimonial-card">
-      <div class="stars">★★★★★</div>
-      <p class="testimonial-text">"Não tenho tempo nem paciência para design. Agora é preencher, gerar e postar. Em 5 minutos o feed da semana tá pronto."</p>
-      <div class="author">
-        <div class="author-avatar">F</div>
-        <div class="author-info">
-          <div class="name">Fernanda L.</div>
-          <div class="role">Salão Lumière</div>
-        </div>
-      </div>
+  
+  <!-- ÁREA DE PREVIEW -->
+  <div class="preview-area">
+    <div class="canvas-wrapper">
+      <canvas id="canvas" width="1080" height="1080"></canvas>
     </div>
   </div>
-</section>
+</div>
 
-<section class="pricing" id="precos">
-  <div class="pricing-tag">🔥 Oferta de Lançamento</div>
-  <h2>Escolha o plano ideal</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>Acesso Mensal</h3>
-      <div class="price">R$ 47<span>/mês</span></div>
-      <p style="color:#7a5d5d; font-size:15px; line-height:1.6;">Teste e sinta a diferença no seu feed e na sua agenda. Cancele quando quiser.</p>
+<script>
+  // CONFIGURAÇÕES
+  const TEMPLATES = [
+    { nome: 'Clean', bg: ['#faf7f0','#f3eee2'], text: '#0f1e1a', accent: '#c9a961' },
+    { nome: 'Esmeralda', bg: ['#1e6b52','#0f4a38'], text: '#ffffff', accent: '#c9a961' },
+    { nome: 'Dark', bg: ['#0f1e1a','#1a2f28'], text: '#ffffff', accent: '#c9a961' },
+    { nome: 'Dourado', bg: ['#c9a961','#a88945'], text: '#0f1e1a', accent: '#faf7f0' }
+  ];
+  const FORMATS = { post: { w: 1080, h: 1080 }, story: { w: 1080, h: 1920 } };
+  const CTA_FIXO = "CHAME NO DIRECT PARA AGENDAR";
+
+  let state = { templateIndex: 1, format: 'post' };
+  let logoImage = null; // Armazena a imagem da logo
+
+  function init() {
+    renderTemplateButtons();
+    
+    document.querySelectorAll('.format-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.format-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.format = btn.dataset.format;
+        generate();
+      };
+    });
+
+    generate(); // Gera a arte inicial
+  }
+
+  function renderTemplateButtons() {
+    const grid = document.getElementById('templateGrid');
+    grid.innerHTML = '';
+    TEMPLATES.forEach((tpl, i) => {
+      const btn = document.createElement('div');
+      btn.className = 'template-btn' + (i === state.templateIndex ? ' active' : '');
+      btn.style.background = `linear-gradient(135deg, ${tpl.bg[0]}, ${tpl.bg[1]})`;
+      btn.onclick = () => { state.templateIndex = i; renderTemplateButtons(); generate(); };
+      grid.appendChild(btn);
+    });
+  }
+
+  function handleLogoUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        logoImage = img;
+        document.getElementById('uploadText').style.display = 'none';
+        const preview = document.getElementById('logoPreview');
+        preview.src = e.target.result;
+        preview.style.display = 'block';
+        generate(); // Redesenha com a logo
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function generate() {
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const fmt = FORMATS[state.format];
+    
+    canvas.width = fmt.w; 
+    canvas.height = fmt.h;
+    
+    const tpl = TEMPLATES[state.templateIndex];
+    const W = fmt.w, H = fmt.h;
+
+    // 1. Fundo
+    const grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, tpl.bg[0]); 
+    grad.addColorStop(1, tpl.bg[1]);
+    ctx.fillStyle = grad; 
+    ctx.fillRect(0, 0, W, H);
+    
+    // 2. Detalhes de fundo (Círculos)
+    ctx.globalAlpha = 0.08; 
+    ctx.fillStyle = tpl.accent;
+    ctx.beginPath(); ctx.arc(W * 0.9, H * 0.1, W * 0.35, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(W * 0.1, H * 0.9, W * 0.3, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1;
+
+    // 3. Barra de destaque
+    ctx.fillStyle = tpl.accent; 
+    ctx.fillRect(W * 0.08, H * 0.1, 100, 8);
+
+    // 4. Textos
+    const mainText = document.getElementById('mainText').value || 'Seu Texto';
+    const subText = document.getElementById('subText').value;
+    
+    ctx.textAlign = 'center'; 
+    ctx.textBaseline = 'middle';
+    let mainY = H * 0.45;
+
+    const fontSize = mainText.length > 35 ? W * 0.07 : (mainText.length > 20 ? W * 0.09 : W * 0.11);
+    ctx.font = `800 ${fontSize}px Arial, sans-serif`; 
+    ctx.fillStyle = tpl.text;
+    
+    const mainLines = wrapText(ctx, mainText, W * 0.85);
+    const lineH = fontSize * 1.15;
+    const mainStartY = mainY - ((mainLines.length - 1) * lineH) / 2;
+    
+    mainLines.forEach((line, i) => {
+      ctx.fillText(line, W / 2, mainStartY + i * lineH);
+    });
+
+    if (subText) {
+      ctx.font = `400 ${W * 0.032}px Arial, sans-serif`; 
+      ctx.fillStyle = tpl.text; 
+      ctx.globalAlpha = 0.85;
       
-      <!-- SUBSTITUA O LINK ABAIXO PELO SEU LINK MENSAL -->
-      <a href="https://mpago.la/155jVCz" class="btn-buy outline">Assinar Mensal</a>
-    </div>
-    <div class="card featured">
-      <h3>Acesso Vitalício</h3>
-      <div class="price">R$ 197<span> único</span></div>
-      <p style="color:#7a5d5d; font-size:15px; line-height:1.6;">Pague uma vez. Use para sempre. Acesso imediato a todas as atualizações futuras.</p>
+      const subLines = wrapText(ctx, subText, W * 0.78);
+      const subStartY = mainStartY + (mainLines.length - 1) * lineH + fontSize * 1.2;
       
-      <!-- SUBSTITUA O LINK ABAIXO PELO SEU LINK VITALÍCIO -->
-      <a href="https://mpago.la/155jVCz" class="btn-buy primary">Garantir Vitalício →</a>
-    </div>
-  </div>
-</section>
+      subLines.slice(0, 4).forEach((line, i) => {
+        ctx.fillText(line, W / 2, subStartY + i * (W * 0.05));
+      });
+      ctx.globalAlpha = 1;
+    }
 
-<section class="guarantee">
-  <div class="guarantee-icon">🛡️</div>
-  <h3>Garantia Blindada de 7 Dias</h3>
-  <p>Se por qualquer motivo você achar que o InstaContent não é para você, basta enviar um e-mail dentro de 7 dias e devolvemos 100% do seu dinheiro. Sem perguntas, sem burocracia.</p>
-</section>
+    // 5. CTA
+    ctx.font = `800 ${W * 0.028}px Arial, sans-serif`; 
+    ctx.fillStyle = tpl.accent; 
+    ctx.globalAlpha = 0.95;
+    ctx.fillText(CTA_FIXO, W / 2, H * 0.85); 
+    ctx.globalAlpha = 1;
 
-<section class="faq">
-  <h2>Perguntas Frequentes</h2>
-  <div class="faq-item">
-    <div class="faq-question" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'block' ? 'none' : 'block'">Como recebo o acesso? <span>+</span></div>
-    <div class="faq-answer">Assim que o pagamento é aprovado, você recebe um e-mail com o link de acesso imediato. O acesso é vitalício (ou mensal, dependendo do plano).</div>
-  </div>
-  <div class="faq-item">
-    <div class="faq-question" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'block' ? 'none' : 'block'">Preciso saber usar o Canva ou Photoshop? <span>+</span></div>
-    <div class="faq-answer">Não! O InstaContent foi feito justamente para quem não tem tempo nem habilidade com design. Você só preenche o texto, escolhe a cor e baixa a arte.</div>
-  </div>
-  <div class="faq-item">
-    <div class="faq-question" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'block' ? 'none' : 'block'">O pagamento é seguro? <span>+</span></div>
-    <div class="faq-answer">Sim. Todo o processamento de pagamento é feito pelo Mercado Pago, a maior plataforma de pagamentos da América Latina, com criptografia de ponta a ponta.</div>
-  </div>
-</section>
+    // 6. Marca (@)
+    const brand = document.getElementById('brandText').value;
+    if (brand) {
+      ctx.font = `600 ${W * 0.03}px Arial, sans-serif`; 
+      ctx.fillStyle = tpl.text; 
+      ctx.textAlign = 'left'; 
+      ctx.globalAlpha = 0.9;
+      ctx.fillText(brand, W * 0.08, H * 0.94); 
+      ctx.globalAlpha = 1;
+    }
 
+    // 7. LOGO DO CLIENTE
+    if (logoImage) {
+      const maxLogoWidth = W * 0.2; // 20% da largura
+      const maxLogoHeight = W * 0.1; // 10% da altura
+      
+      const ratio = Math.min(maxLogoWidth / logoImage.width, maxLogoHeight / logoImage.height);
+      const logoW = logoImage.width * ratio;
+      const logoH = logoImage.height * ratio;
+      
+      // Desenha no canto inferior direito
+      ctx.drawImage(logoImage, W * 0.92 - logoW, H * 0.94 - logoH, logoW, logoH);
+    }
+  }
+
+  function wrapText(ctx, text, maxWidth) {
+    const words = text.split(' '); 
+    const lines = []; 
+    let current = '';
+    words.forEach(word => {
+      const test = current ? current + ' ' + word : word;
+      if (ctx.measureText(test).width > maxWidth && current) { 
+        lines.push(current); 
+        current = word; 
+      }
+      else current = test;
+    });
+    if (current) lines.push(current);
+    return lines;
+  }
+
+  function downloadPNG() {
+    const canvas = document.getElementById('canvas');
+    const link = document.createElement('a');
+    link.download = `instacontent-beleza-${Date.now()}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  }
+
+  init();
+</script>
 </body>
 </html>
