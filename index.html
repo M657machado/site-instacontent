@@ -3,75 +3,277 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>InstaContent Pro — Escolha seu nicho</title>
+<title>InstaContent Pro — Artes para Instagram do seu negócio</title>
+<meta name="description" content="Gerador de artes para Instagram de beleza, imobiliárias e restaurantes: posts, stories e carrosséis com a sua marca, sem designer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --ink: #0f1e1a; --emerald: #1e6b52; --champagne: #c9a961; --cream: #faf7f0; --white: #ffffff; --line: #e6e0d1; }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; }
-  
-  .hero { text-align: center; max-width: 800px; margin-bottom: 50px; }
-  .hero h1 { font-family: 'Fraunces', serif; font-size: 52px; color: var(--ink); margin-bottom: 16px; letter-spacing: -1px; }
-  .hero p { font-size: 18px; color: #555; opacity: 0.8; }
-  
-  /* Grid ajustado para 3 colunas */
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1100px; width: 100%; }
-  
-  .card { background: var(--white); border-radius: 24px; padding: 32px 24px; border: 1px solid var(--line); text-decoration: none; color: var(--ink); transition: all 0.3s; box-shadow: 0 10px 30px rgba(0,0,0,0.05); display: flex; flex-direction: column; align-items: flex-start; }
-  .card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
-  
-  .card.beleza { background: linear-gradient(135deg, #fff, #fdf0f0); }
-  .card.beleza:hover { border-color: #b87c7c; }
-  .card.imob { background: linear-gradient(135deg, #fff, #f0f4fa); }
-  .card.imob:hover { border-color: #1a2f4a; }
-  .card.rest { background: linear-gradient(135deg, #fff, #fcf0f2); }
-  .card.rest:hover { border-color: #7a1f2b; }
-  
-  .icon { font-size: 40px; margin-bottom: 16px; }
-  .card h2 { font-family: 'Fraunces', serif; font-size: 24px; margin-bottom: 10px; line-height: 1.2; }
-  .card p { font-size: 14px; color: #666; line-height: 1.5; margin-bottom: 24px; flex-grow: 1; }
-  
-  .btn { display: inline-block; padding: 12px 20px; border-radius: 100px; font-weight: 700; font-size: 13px; text-align: center; width: 100%; }
-  .btn-beleza { background: #b87c7c; color: white; }
-  .btn-imob { background: #1a2f4a; color: white; }
-  .btn-rest { background: #7a1f2b; color: white; }
+:root{
+  --ink:#211a17; --ink-soft:#5c514b; --ivory:#faf6ef; --paper:#fffdf9;
+  --gold:#b08d4f; --gold-soft:#e8dcc3; --line:#e7ddd0;
+  --accent:#a9706b; --accent-deep:#7d4a45; --accent-soft:#f3e2dc;
+  --radius:28px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+.serif{font-family:'Fraunces',Georgia,serif}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--accent)}
+.eyebrow::before{content:'';width:36px;height:1px;background:var(--gold)}
+h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1.05}
+h1 em,h2 em{font-style:italic;color:var(--accent)}
+h2{font-size:clamp(34px,4.6vw,54px)}
+.lead{font-size:clamp(16px,1.6vw,19px);color:var(--ink-soft);max-width:56ch}
+section{padding:clamp(72px,10vw,128px) 0}
+.sec-head{max-width:720px;margin-bottom:56px}
+.sec-head .eyebrow{margin-bottom:20px}
+.sec-head p{margin-top:18px}
 
-  @media (max-width: 900px) { 
-    .grid { grid-template-columns: 1fr; } 
-    .hero h1 { font-size: 36px; } 
-  }
+/* NAV */
+.nav{position:absolute;inset:0 0 auto;z-index:20}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding:28px 0}
+.logo{font-family:'Fraunces',serif;font-size:23px;font-weight:600;letter-spacing:-.01em;text-decoration:none}
+.logo span{color:var(--gold)}
+.logo small{display:block;font-family:'Inter',sans-serif;font-size:9px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-soft);margin-top:2px}
+.nav-links{display:flex;align-items:center;gap:34px;font-size:13px;font-weight:600;letter-spacing:.06em}
+.nav-links a{text-decoration:none;color:var(--ink-soft);transition:color .25s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{padding:12px 26px;border:1px solid var(--ink);border-radius:999px;color:var(--ink)!important;transition:all .25s}
+.nav-cta:hover{background:var(--ink);color:var(--ivory)!important}
+
+/* HERO */
+.hero{position:relative;padding:168px 0 96px;background:
+  radial-gradient(900px 520px at 88% -10%,var(--accent-soft),transparent 60%),
+  radial-gradient(700px 480px at -10% 30%,#f3ead9,transparent 55%),var(--ivory)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,6vw,88px);align-items:center}
+.hero h1{font-size:clamp(44px,6.2vw,76px);margin:24px 0}
+.hero .lead{margin-bottom:38px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:17px 34px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none;transition:all .3s}
+.btn-dark{background:var(--ink);color:var(--ivory);box-shadow:0 18px 36px -14px rgba(33,26,23,.45)}
+.btn-dark:hover{background:var(--accent-deep);transform:translateY(-2px)}
+.btn-ghost{border:1px solid var(--line);color:var(--ink);background:rgba(255,253,249,.6)}
+.btn-ghost:hover{border-color:var(--gold)}
+.hero-note{margin-top:26px;font-size:13px;color:var(--ink-soft);display:flex;gap:10px;align-items:center}
+.hero-note::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}
+.hero-visual{position:relative;justify-self:center;width:min(440px,100%)}
+.hero-visual .arch{border-radius:220px 220px var(--radius) var(--radius);overflow:hidden;aspect-ratio:4/5.1;box-shadow:0 50px 90px -40px rgba(33,26,23,.45)}
+.hero-visual .arch img{width:100%;height:100%;object-fit:cover}
+.hero-visual::before{content:'';position:absolute;inset:-22px auto auto -22px;width:100%;height:100%;border:1px solid var(--gold-soft);border-radius:220px 220px var(--radius) var(--radius);z-index:-1}
+.post-card{position:absolute;left:-58px;bottom:44px;width:196px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 30px 60px -24px rgba(33,26,23,.35)}
+.post-card .pc-kicker{font-size:9px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.post-card .pc-title{font-family:'Fraunces',serif;font-size:19px;line-height:1.2;margin-bottom:8px}
+.post-card .pc-sub{font-size:11.5px;color:var(--ink-soft);line-height:1.5}
+.post-card .pc-cta{margin-top:12px;display:inline-block;font-size:11px;font-weight:700;color:var(--paper);background:var(--accent);padding:7px 14px;border-radius:999px}
+.badge-float{position:absolute;right:-16px;top:64px;background:var(--ink);color:var(--ivory);border-radius:999px;padding:10px 18px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 20px 40px -18px rgba(33,26,23,.55)}
+
+/* STRIP */
+.strip{border-block:1px solid var(--line);background:var(--paper);padding:26px 0}
+.strip-in{display:flex;flex-wrap:wrap;gap:14px 44px;justify-content:center;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}
+.strip-in span{display:inline-flex;align-items:center;gap:44px}
+.strip-in i{font-style:normal;color:var(--gold)}
+
+/* BENEFITS */
+.bene-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.bene{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:40px 34px;transition:all .35s}
+.bene:hover{transform:translateY(-6px);box-shadow:0 34px 60px -34px rgba(33,26,23,.3);border-color:var(--gold-soft)}
+.bene .num{font-family:'Fraunces',serif;font-style:italic;font-size:15px;color:var(--gold);letter-spacing:.1em}
+.bene h3{font-family:'Fraunces',serif;font-weight:600;font-size:24px;margin:18px 0 12px;line-height:1.2}
+.bene p{color:var(--ink-soft);font-size:15px}
+
+/* STEPS */
+.steps{background:var(--ink);color:var(--ivory);border-radius:44px;margin:0 clamp(12px,3vw,40px)}
+.steps .eyebrow{color:var(--gold-soft)}
+.steps .lead{color:#cfc4b8}
+.step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.step{padding:8px 36px 8px 0}
+.step + .step{border-left:1px solid rgba(250,246,239,.16);padding-left:36px}
+.step .big{font-family:'Fraunces',serif;font-style:italic;font-size:64px;line-height:1;color:transparent;-webkit-text-stroke:1px var(--gold)}
+.step h3{font-family:'Fraunces',serif;font-weight:600;font-size:24px;margin:22px 0 12px}
+.step p{color:#cfc4b8;font-size:15px}
+
+/* INCLUDED */
+.inc-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,88px);align-items:center}
+.inc-img{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/4.4;box-shadow:0 44px 80px -44px rgba(33,26,23,.45)}
+.inc-img img{width:100%;height:100%;object-fit:cover}
+.check-list{list-style:none;margin-top:34px;display:grid;gap:0}
+.check-list li{display:flex;gap:16px;padding:18px 0;border-top:1px solid var(--line);font-size:15.5px}
+.check-list li:last-child{border-bottom:1px solid var(--line)}
+.check-list .tick{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--gold);color:var(--accent);display:grid;place-items:center;font-size:13px;margin-top:1px}
+.check-list b{font-weight:700}
+.check-list span{color:var(--ink-soft)}
+
+/* PRICING */
+.pricing{background:linear-gradient(180deg,var(--paper),var(--ivory));border-block:1px solid var(--line)}
+.price-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:24px;max-width:920px;margin-inline:auto;align-items:stretch}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:32px;padding:44px 40px;display:flex;flex-direction:column}
+.plan .plan-name{font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft)}
+.plan .price{font-family:'Fraunces',serif;font-size:64px;line-height:1;margin:22px 0 6px;letter-spacing:-.02em}
+.plan .price small{font-size:17px;color:var(--ink-soft);font-family:'Inter',sans-serif;letter-spacing:0}
+.plan .plan-desc{color:var(--ink-soft);font-size:15px;margin-bottom:28px}
+.plan ul{list-style:none;display:grid;gap:12px;font-size:14.5px;margin-bottom:36px}
+.plan ul li{display:flex;gap:12px}
+.plan ul li::before{content:'—';color:var(--gold);font-weight:700}
+.plan.featured{background:var(--ink);color:var(--ivory);border-color:var(--ink);position:relative;box-shadow:0 50px 90px -44px rgba(33,26,23,.55)}
+.plan.featured .plan-name{color:var(--gold-soft)}
+.plan.featured .price small,.plan.featured .plan-desc{color:#cfc4b8}
+.plan .flag{position:absolute;top:-15px;left:40px;background:var(--gold);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;padding:8px 18px;border-radius:999px}
+.btn-buy{margin-top:auto;display:block;text-align:center;padding:18px 28px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none;transition:all .3s}
+.btn-buy.outline{border:1px solid var(--ink);color:var(--ink)}
+.btn-buy.outline:hover{background:var(--ink);color:var(--ivory)}
+.btn-buy.primary{background:var(--gold);color:#fff;box-shadow:0 20px 38px -16px rgba(176,141,79,.75)}
+.btn-buy.primary:hover{transform:translateY(-2px);background:#9c7c42}
+.price-note{text-align:center;margin-top:34px;font-size:13.5px;color:var(--ink-soft)}
+
+/* FAQ */
+.faq{max-width:820px;margin-inline:auto}
+.faq details{border-top:1px solid var(--line);padding:26px 4px}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;font-family:'Fraunces',serif;font-size:21px;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font-family:'Inter',sans-serif;font-weight:300;font-size:28px;color:var(--gold);transition:transform .3s;flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin-top:14px;color:var(--ink-soft);font-size:15.5px;max-width:64ch}
+
+/* FINAL + FOOTER */
+.final{text-align:center;padding-bottom:clamp(88px,11vw,140px)}
+.final h2{max-width:16ch;margin:22px auto}
+.final .lead{margin:0 auto 40px}
+footer{border-top:1px solid var(--line);padding:44px 0;background:var(--paper)}
+.foot-in{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink-soft)}
+.foot-links{display:flex;gap:28px}
+.foot-links a{text-decoration:none}
+.foot-links a:hover{color:var(--ink)}
+
+@media (max-width:960px){
+  .hero-grid,.inc-grid{grid-template-columns:1fr}
+  .bene-grid,.step-grid{grid-template-columns:1fr}
+  .step{padding:28px 0}
+  .step + .step{border-left:none;border-top:1px solid rgba(250,246,239,.16);padding-left:0}
+  .price-grid{grid-template-columns:1fr}
+  .nav-links a:not(.nav-cta){display:none}
+  .hero{padding-top:132px}
+  .post-card{left:8px}
+  .badge-float{right:8px}
+  .inc-img{aspect-ratio:4/3}
+}
+@media (max-width:480px){
+  .wrap{width:calc(100% - 40px)}
+  .plan{padding:38px 28px}
+  .plan .price{font-size:54px}
+  .post-card{width:172px;bottom:20px}
+  .hero-actions .btn{width:100%;justify-content:center}
+}
+
+.niche-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.niche{position:relative;border-radius:32px;overflow:hidden;text-decoration:none;color:#fff;aspect-ratio:3/4.1;display:flex;align-items:flex-end;isolation:isolate;transition:transform .4s}
+.niche:hover{transform:translateY(-8px)}
+.niche img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s}
+.niche:hover img{transform:scale(1.06)}
+.niche::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,14,11,.05) 40%,rgba(20,14,11,.82))}
+.niche-body{padding:34px 30px;width:100%}
+.niche .n-kicker{font-size:10.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-soft)}
+.niche h3{font-family:'Fraunces',serif;font-weight:500;font-size:32px;line-height:1.12;margin:12px 0 10px}
+.niche p{font-size:14.5px;color:#e9e0d2;max-width:30ch}
+.niche .n-link{margin-top:22px;display:inline-flex;gap:10px;align-items:center;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.niche .n-link i{font-style:normal;transition:transform .3s}
+.niche:hover .n-link i{transform:translateX(5px)}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media (max-width:960px){.niche-grid,.how-grid{grid-template-columns:1fr}.niche{aspect-ratio:4/3.4}}
 </style>
 </head>
 <body>
 
-<div class="hero">
-  <h1>Qual é o seu negócio?</h1>
-  <p>Escolha o seu mercado e comece a criar artes que realmente geram clientes.</p>
-</div>
 
-<div class="grid">
-  <a href="beleza.html" class="card beleza">
-    <div class="icon">💅</div>
-    <h2>Estética & Salões</h2>
-    <p>Sua agenda cheia começa no feed. Crie posts elegantes para destacar seus procedimentos.</p>
-    <span class="btn btn-beleza">Ver Planos →</span>
-  </a>
+<nav class="nav"><div class="wrap nav-in">
+  <a class="logo" href="index.html">InstaContent <span>Pro</span><small>Gerador de artes</small></a>
+  <div class="nav-links">
+    <a href="#nichos">Nichos</a>
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#nichos">Planos</a>
+    <a class="nav-cta" href="#nichos">Ver planos</a>
+  </div>
+</div></nav>
+<header class="hero" style="padding-bottom:72px"><div class="wrap" style="text-align:center">
+  <span class="eyebrow" style="justify-content:center">InstaContent Pro</span>
+  <h1 style="max-width:15ch;margin-inline:auto">Artes bonitas para o seu negócio, <em>sem designer.</em></h1>
+  <p class="lead" style="margin:0 auto 38px">Posts, stories e carrosséis com a sua marca, gerados em minutos a partir dos seus textos. Escolha o seu nicho para ver como funciona.</p>
+  <div class="hero-actions" style="justify-content:center">
+    <a class="btn btn-dark" href="#nichos">Escolher meu nicho</a>
+    <a class="btn btn-ghost" href="#como-funciona">Como funciona</a>
+  </div>
+</div></header>
 
-  <a href="imobiliaria.html" class="card imob">
-    <div class="icon">🔑</div>
-    <h2>Imobiliárias</h2>
-    <p>Pare de receber curtida de colega. Crie artes com gancho de dor e CTA para gerar Directs.</p>
-    <span class="btn btn-imob">Ver Planos →</span>
-  </a>
+<section id="nichos" style="padding-top:24px"><div class="wrap">
+  <div class="niche-grid">
+    <a class="niche" href="beleza.html">
+      <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80" alt="Salão de beleza elegante">
+      <div class="niche-body">
+        <div class="n-kicker">Beleza & estética</div>
+        <h3>Um feed à altura do seu trabalho</h3>
+        <p>Procedimentos, promoções e horários com visual de salão premium.</p>
+        <span class="n-link">Ver planos <i>→</i></span>
+      </div>
+    </a>
+    <a class="niche" href="imobiliaria.html">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Casa moderna ao entardecer">
+      <div class="niche-body">
+        <div class="n-kicker">Imobiliárias</div>
+        <h3>Cada imóvel, bem apresentado</h3>
+        <p>Captações divulgadas no mesmo dia, com padrão profissional.</p>
+        <span class="n-link">Ver planos <i>→</i></span>
+      </div>
+    </a>
+    <a class="niche" href="restaurante.html">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80" alt="Mesa posta em restaurante elegante">
+      <div class="niche-body">
+        <div class="n-kicker">Restaurantes</div>
+        <h3>Cardápio visual que abre o apetite</h3>
+        <p>Prato do dia e promoções com preço e chamada em destaque.</p>
+        <span class="n-link">Ver planos <i>→</i></span>
+      </div>
+    </a>
+  </div>
+</div></section>
 
-  <a href="restaurante.html" class="card rest">
-    <div class="icon">🍽️</div>
-    <h2>Restaurantes</h2>
-    <p>Seu prato merece post que gera pedido. Crie cardápios visuais e promoções.</p>
-    <span class="btn btn-rest">Ver Planos →</span>
-  </a>
-</div>
+<div class="strip"><div class="wrap strip-in">
+  <span>Sem designer<i>✦</i></span><span>Pronto em minutos<i>✦</i></span><span>Post · Story · Carrossel<i>✦</i></span><span>Pagamento pelo Mercado Pago<i>✦</i></span>
+</div></div>
 
+<section id="como-funciona"><div class="wrap">
+  <div class="sec-head" style="margin-inline:auto;text-align:center">
+    <span class="eyebrow" style="justify-content:center">Como funciona</span>
+    <h2>Você escreve. <em>Ele monta.</em></h2>
+    <p class="lead" style="margin-inline:auto">Nada de arrastar elemento em editor: o layout já vem pensado para o seu nicho.</p>
+  </div>
+  <div class="how-grid">
+    <article class="bene"><div class="num">— 01</div><h3>Escolha o formato</h3><p>Post para o feed, story para o dia a dia ou carrossel para contar mais.</p></article>
+    <article class="bene"><div class="num">— 02</div><h3>Preencha os textos</h3><p>Título, descrição, preço e o seu @. A arte se compõe automaticamente.</p></article>
+    <article class="bene"><div class="num">— 03</div><h3>Baixe e poste</h3><p>Imagem pronta para publicar, com consistência visual em todo o feed.</p></article>
+  </div>
+</div></section>
+
+<section class="final" style="padding-top:24px"><div class="wrap">
+  <span class="eyebrow" style="justify-content:center">Comece hoje</span>
+  <h2>Qual é o <em>seu negócio?</em></h2>
+  <p class="lead">Planos mensais ou vitalício, com acesso enviado por e-mail após o pagamento.</p>
+  <a class="btn btn-dark" href="#nichos">Escolher meu nicho</a>
+</div></section>
+
+<footer><div class="wrap foot-in">
+  <a class="logo" href="index.html" style="font-size:19px">InstaContent <span>Pro</span></a>
+  <div class="foot-links">
+    <a href="beleza.html">Beleza</a>
+    <a href="imobiliaria.html">Imobiliárias</a>
+    <a href="restaurante.html">Restaurantes</a>
+  </div>
+  <span>© InstaContent Pro</span>
+</div></footer>
+<script src="config.js"></script>
+<script src="checkout.js"></script>
 </body>
 </html>
