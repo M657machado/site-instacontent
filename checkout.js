@@ -5,6 +5,12 @@
 (function () {
   var backendUrl = (window.INSTACONTENT_BACKEND_URL || '').replace(/\/+$/, '');
 
+  // Acorda o backend (plano gratuito dorme quando fica parado) já na
+  // abertura da página, para o clique de compra não esperar ~1 minuto.
+  if (backendUrl) {
+    fetch(backendUrl + '/', { mode: 'no-cors' }).catch(function () {});
+  }
+
   document.querySelectorAll('a.btn-buy[data-plano][data-nicho]').forEach(function (botao) {
     botao.addEventListener('click', function (evento) {
       if (!backendUrl) {
@@ -20,6 +26,9 @@
       botao.textContent = 'Gerando pagamento seguro…';
       botao.style.pointerEvents = 'none';
       botao.style.opacity = '0.7';
+      var avisoDemora = setTimeout(function () {
+        botao.textContent = 'Quase lá, acordando o servidor seguro…';
+      }, 6000);
 
       fetch(backendUrl + '/criar-pagamento', {
         method: 'POST',
@@ -31,10 +40,12 @@
           return resposta.json();
         })
         .then(function (dados) {
+          clearTimeout(avisoDemora);
           if (!dados.init_point) throw new Error('Resposta sem init_point');
           window.location.href = dados.init_point;
         })
         .catch(function (erro) {
+          clearTimeout(avisoDemora);
           console.error('[InstaContent] Erro ao criar pagamento:', erro);
           delete botao.dataset.carregando;
           botao.textContent = textoOriginal;
