@@ -4,4 +4,4 @@
 // Enquanto estiver vazio, os botões de compra usam o link antigo do Mercado
 // Pago (href do botão) — que cobra um valor único para todos os planos,
 // então NÃO divulgue o site antes de preencher esta URL.
-window.INSTACONTENT_BACKEND_URL = '';
+window.INSTACONTENT_BACKEND_URL = 'https://instacontent-backend.onrender.com';
